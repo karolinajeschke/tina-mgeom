@@ -1,0 +1,20 @@
+{
+  "order": 4,
+  "featured": false,
+  "title": "Obec Poniklá - RD",
+  "metaDescription": "Reference MGeom s.r.o.: zaměření polohopisu a výškopisu pro projekční práce na rodinný dům v obci Poniklá.",
+  "keywords": "zaměření polohopisu, výškopis, podklady pro projekt, rodinný dům, Poniklá, geodet, MGeom",
+  "lead": "Zaměření polohopisu a výškopisu pro projekční práce na rodinný dům v obci Poniklá.",
+  "location": "Poniklá",
+  "services": "Polohopis a výškopis",
+  "date": "Březen 2025",
+  "image": "/images/ponikla-tach-v.png",
+  "imageAlt": "Zaměření polohopisu a výškopisu – Poniklá, rodinný dům",
+  "card": {
+    "title": "Obec Poniklá - RD",
+    "text": "Zaměření polohopisu a výškopisu pro projekční práce na rodinný dům v obci Poniklá",
+    "date": "Mar 2025",
+    "image": "/images/ponikla-tach.png",
+    "imageAlt": "Zaměření polohopisu Poniklá"
+  }
+}

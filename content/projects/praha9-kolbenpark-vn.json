@@ -1,0 +1,20 @@
+{
+  "order": 2,
+  "featured": true,
+  "title": "Praha 9 - KolbenPark, kabely 22 kV",
+  "metaDescription": "Reference MGeom s.r.o.: zaměření a zakótování tras kabelů VN 22 kV k nové trafostanici TS 981, KolbenPark 2. etapa, ul. Trakční, Praha 9 – Vysočany.",
+  "keywords": "zaměření kabelové trasy, VN 22 kV, trafostanice, kóty tras, KolbenPark, Vysočany, geodet, MGeom",
+  "lead": "Zaměření a zakótování tras kabelů VN 22 kV k nové trafostanici TS 981 v ulici Trakční v rámci 2. etapy KolbenParku.",
+  "location": "Praha 9 – Vysočany",
+  "services": "Zaměření a kóty tras VN",
+  "date": "Listopad 2026",
+  "image": "/images/kolbenpark-vn-v.png",
+  "imageAlt": "Kóty tras VN 22 kV – KolbenPark, Praha 9 – Vysočany",
+  "card": {
+    "title": "Praha 9 - KolbenPark, kabely 22 kV",
+    "text": "Zaměření a zakótování tras kabelů VN 22 kV k nové trafostanici TS 981 v rámci 2. etapy KolbenParku",
+    "date": "Nov 2026",
+    "image": "/images/kolbenpark-vn.png",
+    "imageAlt": "Kóty tras VN 22 kV KolbenPark"
+  }
+}

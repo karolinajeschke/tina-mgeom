@@ -1,9 +1,16 @@
 import type { ReactNode } from "react";
+import repyVerejneOsvetleni from "@/content/projects/repy-verejne-osvetleni.json";
+import praha9KolbenparkVn from "@/content/projects/praha9-kolbenpark-vn.json";
+import praha4HvezdovaPolohopis from "@/content/projects/praha4-hvezdova-polohopis.json";
+import obecPoniklaRd from "@/content/projects/obec-ponikla-rd.json";
 
-export type Project = {
-  slug: string;
-  /** Scopes typography in globals.css. */
-  pageClass: "page-ponikla" | "page-repy";
+// Texts, photos and the homepage card of each project are edited in /admin
+// (content/projects/<slug>.json, defined in tina/config.ts). What stays here is code the client
+// must not change: the URL slug, the page's typography class and the drawing legends.
+
+type ProjectContent = {
+  /** Position in the homepage slider. */
+  order: number;
   /** Shown in the "Realizované projekty" slider on the homepage. */
   featured: boolean;
   title: string;
@@ -16,33 +23,22 @@ export type Project = {
   image: string;
   imageAlt: string;
   card: { title: string; text: string; date: string; image: string; imageAlt: string };
+};
+
+export type Project = ProjectContent & {
+  slug: string;
+  /** Scopes typography in globals.css. */
+  pageClass: "page-ponikla" | "page-repy";
   /** Legend lifted out of the drawing and shown below the image. */
   legend?: ReactNode;
 };
 
-export const projects: Project[] = [
+// A new project needs an entry here and a JSON file in content/projects/.
+const code: { slug: string; content: ProjectContent; pageClass: Project["pageClass"]; legend?: ReactNode }[] = [
   {
     slug: "repy-verejne-osvetleni",
+    content: repyVerejneOsvetleni,
     pageClass: "page-repy",
-    featured: true,
-    title: "Řepy - veřejné osvětlení",
-    metaDescription:
-      "Reference MGeom s.r.o.: zaměření trasy veřejného osvětlení včetně stožárů v Praze-Řepích a podklad pro dokumentaci skutečného provedení.",
-    keywords:
-      "zaměření inženýrských sítí, veřejné osvětlení, dokumentace skutečného provedení, Řepy, Praha, geodet, MGeom",
-    lead: "Zaměření průběhu trasy veřejného osvětlení včetně stožárů a příprava podkladu pro dokumentaci skutečného provedení.",
-    location: "Praha – Řepy",
-    services: "Dokumentace skutečného provedení (DSPS)",
-    date: "Březen 2025",
-    image: "/images/repy-dsps-v.png",
-    imageAlt: "Zaměření trasy veřejného osvětlení – Řepy, dokumentace skutečného provedení",
-    card: {
-      title: "Řepy - veřejné osvětlení",
-      text: "Zaměření průběhu trasy veřejného osvětlení včetně stožárů a příprava podkladu pro dokumentaci skutečného provedení",
-      date: "Mar 2025",
-      image: "/images/repy-dsps.png",
-      imageAlt: "Zaměření veřejného osvětlení Řepy",
-    },
     legend: (
       <>
         <ul className="legend-list">
@@ -88,72 +84,18 @@ export const projects: Project[] = [
   },
   {
     slug: "praha9-kolbenpark-vn",
+    content: praha9KolbenparkVn,
     pageClass: "page-repy",
-    featured: true,
-    title: "Praha 9 - KolbenPark, kabely 22 kV",
-    metaDescription:
-      "Reference MGeom s.r.o.: zaměření a zakótování tras kabelů VN 22 kV k nové trafostanici TS 981, KolbenPark 2. etapa, ul. Trakční, Praha 9 – Vysočany.",
-    keywords:
-      "zaměření kabelové trasy, VN 22 kV, trafostanice, kóty tras, KolbenPark, Vysočany, geodet, MGeom",
-    lead: "Zaměření a zakótování tras kabelů VN 22 kV k nové trafostanici TS 981 v ulici Trakční v rámci 2. etapy KolbenParku.",
-    location: "Praha 9 – Vysočany",
-    services: "Zaměření a kóty tras VN",
-    date: "Listopad 2026",
-    image: "/images/kolbenpark-vn-v.png",
-    imageAlt: "Kóty tras VN 22 kV – KolbenPark, Praha 9 – Vysočany",
-    card: {
-      title: "Praha 9 - KolbenPark, kabely 22 kV",
-      text: "Zaměření a zakótování tras kabelů VN 22 kV k nové trafostanici TS 981 v rámci 2. etapy KolbenParku",
-      date: "Nov 2026",
-      image: "/images/kolbenpark-vn.png",
-      imageAlt: "Kóty tras VN 22 kV KolbenPark",
-    },
   },
   {
     slug: "praha4-hvezdova-polohopis",
+    content: praha4HvezdovaPolohopis,
     pageClass: "page-repy",
-    featured: true,
-    title: "Praha 4 - Hvězdova, rampa 5. května",
-    metaDescription:
-      "Reference MGeom s.r.o.: zaměření polohopisu a výškopisu pro projekt světelného signalizačního zařízení a zákres hranic pozemků, Hvězdova – rampa 5. května, Praha 4 – Nusle.",
-    keywords:
-      "zaměření polohopisu, výškopis, podklady pro projekt, světelná signalizace, zákres hranic, Nusle, geodet, MGeom",
-    lead: "Zaměření polohopisu a výškopisu pro projekt světelného signalizačního zařízení SSZ 4.461 na křižovatce Hvězdova – rampa 5. května, včetně zákresu hranic pozemků.",
-    location: "Praha 4 – Nusle",
-    services: "Polohopis a výškopis, zákres hranic",
-    date: "Září 2026",
-    image: "/images/hvezdova-polohopis-v.png",
-    imageAlt: "Polohopisná a výškopisná mapa – Hvězdova, rampa 5. května, Praha 4 – Nusle",
-    card: {
-      title: "Praha 4 - Hvězdova, rampa 5. května",
-      text: "Zaměření polohopisu a výškopisu pro projekt světelné signalizace a zákres hranic pozemků",
-      date: "Sep 2026",
-      image: "/images/hvezdova-polohopis.png",
-      imageAlt: "Polohopis a výškopis Hvězdova, Praha 4",
-    },
   },
   {
-    // Not linked from the homepage (replaced by KolbenPark/Hvězdova), page kept.
     slug: "obec-ponikla-rd",
+    content: obecPoniklaRd,
     pageClass: "page-ponikla",
-    featured: false,
-    title: "Obec Poniklá - RD",
-    metaDescription:
-      "Reference MGeom s.r.o.: zaměření polohopisu a výškopisu pro projekční práce na rodinný dům v obci Poniklá.",
-    keywords: "zaměření polohopisu, výškopis, podklady pro projekt, rodinný dům, Poniklá, geodet, MGeom",
-    lead: "Zaměření polohopisu a výškopisu pro projekční práce na rodinný dům v obci Poniklá.",
-    location: "Poniklá",
-    services: "Polohopis a výškopis",
-    date: "Březen 2025",
-    image: "/images/ponikla-tach-v.png",
-    imageAlt: "Zaměření polohopisu a výškopisu – Poniklá, rodinný dům",
-    card: {
-      title: "Obec Poniklá - RD",
-      text: "Zaměření polohopisu a výškopisu pro projekční práce na rodinný dům v obci Poniklá",
-      date: "Mar 2025",
-      image: "/images/ponikla-tach.png",
-      imageAlt: "Zaměření polohopisu Poniklá",
-    },
     legend: (
       <>
         <ul className="legend-list">
@@ -173,5 +115,9 @@ export const projects: Project[] = [
     ),
   },
 ];
+
+export const projects: Project[] = code
+  .map(({ content, ...rest }) => ({ ...content, ...rest }))
+  .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

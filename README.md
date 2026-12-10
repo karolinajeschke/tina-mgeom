@@ -5,19 +5,32 @@ static export: the build is plain HTML/CSS/JS, so it deploys to any static host.
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # writes the deployable site to out/
+npm run dev        # site on http://localhost:3000, CMS at http://localhost:3000/admin/index.html
+npm run build      # Tina admin + site; needs NEXT_PUBLIC_TINA_CLIENT_ID and TINA_TOKEN
+npm run build:site # site only, no Tina Cloud needed
 ```
 
-Deploy only `out/`. Project pages keep their old URLs (`/subpages/<slug>.html`).
+Node 22 or 24 (`.nvmrc`; the Tina CLI does not support newer). Every push to `main` builds `out/`
+and deploys it to GitHub Pages (`.github/workflows/deploy.yml`). Project pages keep their old URLs
+(`/subpages/<slug>.html`).
+
+The client edits content at `/admin` (TinaCMS + Tina Cloud). Each save is a commit to GitHub, which
+triggers a rebuild. The admin is built only when the repo secrets `NEXT_PUBLIC_TINA_CLIENT_ID` and
+`TINA_TOKEN` (read-only) are set; without them the workflow deploys the site without `/admin`.
 
 Source:
 
-- `app/page.tsx`: homepage (services list lives at the top of the file)
+- `content/`: everything the client edits in TinaCMS (`/admin`); the fields are defined in `tina/config.ts`
+  - `homepage.json`: hero, about, services; `site/settings.json`: contacts and footer tagline
+  - `projects/<slug>.json`: texts, images and homepage card of each project page
+- `app/page.tsx`: homepage layout, reads `content/homepage.json`
+- `components/ServiceIcon.tsx`: service icons, picked by name in the CMS
 - `app/subpages/[slug]/page.tsx`: project detail pages, generated from `lib/projects.tsx`
 - `app/subpages/gdpr/`, `app/subpages/cookies/`: legal pages
-- `lib/projects.tsx`: project data; `featured: true` puts a project in the homepage slider
-- `lib/site.ts`: contact details and menu links
+- `lib/projects.tsx`: merges `content/projects/` with what stays in code (slug, page class, drawing
+  legend); `featured: true` puts a project in the homepage slider. A new project needs an entry here
+  plus a JSON file, and a line in `public/sitemap.xml`
+- `lib/site.ts`: contact details (from `content/site/settings.json`) and menu links
 - `components/`: header (mobile menu), footer, project slider, page shells
 - `app/globals.css`: the one stylesheet (per-page typography is scoped by the wrapper class `page-home`, `page-repy`, `page-ponikla`, `page-legal`)
 - `public/images/`, `public/robots.txt`, `public/sitemap.xml`: copied to `out/` as they are
@@ -26,5 +39,3 @@ Not used on the website (`data/not-used/`, exclude it when zipping for the clien
 
 - `data/not-used/images/`: photos not referenced by any page
 - `data/not-used/docs/`: handoff notes, evaluations and source plans from the client
-
-`.pages.yml` and `data/site.yml` are the Pages CMS configuration and stay where they are.

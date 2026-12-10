@@ -1,0 +1,20 @@
+{
+  "order": 3,
+  "featured": true,
+  "title": "Praha 4 - Hvězdova, rampa 5. května",
+  "metaDescription": "Reference MGeom s.r.o.: zaměření polohopisu a výškopisu pro projekt světelného signalizačního zařízení a zákres hranic pozemků, Hvězdova – rampa 5. května, Praha 4 – Nusle.",
+  "keywords": "zaměření polohopisu, výškopis, podklady pro projekt, světelná signalizace, zákres hranic, Nusle, geodet, MGeom",
+  "lead": "Zaměření polohopisu a výškopisu pro projekt světelného signalizačního zařízení SSZ 4.461 na křižovatce Hvězdova – rampa 5. května, včetně zákresu hranic pozemků.",
+  "location": "Praha 4 – Nusle",
+  "services": "Polohopis a výškopis, zákres hranic",
+  "date": "Září 2026",
+  "image": "/images/hvezdova-polohopis-v.png",
+  "imageAlt": "Polohopisná a výškopisná mapa – Hvězdova, rampa 5. května, Praha 4 – Nusle",
+  "card": {
+    "title": "Praha 4 - Hvězdova, rampa 5. května",
+    "text": "Zaměření polohopisu a výškopisu pro projekt světelné signalizace a zákres hranic pozemků",
+    "date": "Sep 2026",
+    "image": "/images/hvezdova-polohopis.png",
+    "imageAlt": "Polohopis a výškopis Hvězdova, Praha 4"
+  }
+}

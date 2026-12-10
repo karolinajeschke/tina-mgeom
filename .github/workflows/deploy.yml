@@ -20,21 +20,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # Builds the TinaCMS admin into public/admin once the repo secrets exist.
-      - name: Build Tina admin
+      # With the repo secrets set: TinaCMS admin (public/admin) + site. Without them: site only.
+      - name: Build
         env:
           NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
           TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
         run: |
           if [ -n "$NEXT_PUBLIC_TINA_CLIENT_ID" ] && [ -n "$TINA_TOKEN" ]; then
-            npx tinacms build
+            npm run build
           else
-            echo "Tina secrets not set - skipping admin build"
+            echo "Tina secrets not set - building the site without /admin"
+            npm run build:site
           fi
-      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

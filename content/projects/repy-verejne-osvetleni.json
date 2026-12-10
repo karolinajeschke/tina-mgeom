@@ -1,0 +1,20 @@
+{
+  "order": 1,
+  "featured": true,
+  "title": "Řepy - veřejné osvětlení",
+  "metaDescription": "Reference MGeom s.r.o.: zaměření trasy veřejného osvětlení včetně stožárů v Praze-Řepích a podklad pro dokumentaci skutečného provedení.",
+  "keywords": "zaměření inženýrských sítí, veřejné osvětlení, dokumentace skutečného provedení, Řepy, Praha, geodet, MGeom",
+  "lead": "Zaměření průběhu trasy veřejného osvětlení včetně stožárů a příprava podkladu pro dokumentaci skutečného provedení.",
+  "location": "Praha – Řepy",
+  "services": "Dokumentace skutečného provedení (DSPS)",
+  "date": "Březen 2025",
+  "image": "/images/repy-dsps-v.png",
+  "imageAlt": "Zaměření trasy veřejného osvětlení – Řepy, dokumentace skutečného provedení",
+  "card": {
+    "title": "Řepy - veřejné osvětlení",
+    "text": "Zaměření průběhu trasy veřejného osvětlení včetně stožárů a příprava podkladu pro dokumentaci skutečného provedení",
+    "date": "Mar 2025",
+    "image": "/images/repy-dsps.png",
+    "imageAlt": "Zaměření veřejného osvětlení Řepy"
+  }
+}
