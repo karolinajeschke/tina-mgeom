@@ -4,3 +4,7 @@ node_modules
 out
 next-env.d.ts
 *.tsbuildinfo
+
+# TinaCMS build output
+public/admin
+tina/__generated__

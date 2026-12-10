@@ -1,14 +1,19 @@
+import settings from "@/content/site/settings.json";
+
 export const SITE_URL = "https://www.mgeom.cz";
-export const TAGLINE = "Měříme s přesností, na které můžete stavět";
+// Tagline and contact details are edited in TinaCMS (content/site/settings.json).
+export const TAGLINE = settings.tagline;
+
+const digits = (s: string) => s.replace(/[^\d+]/g, "");
 
 export const contact = {
-  phone: "+420 605 551 059",
-  phoneHref: "tel:+420605551059",
-  email: "mgeom@mgeom.cz",
-  emailHref: "mailto:mgeom@mgeom.cz",
-  address: "Do Lipan 477/20, 103 00, Praha 10 - Kolovraty",
-  addressShort: "Do Lipan 477/20, 103 00, Praha 10",
-  mapHref: "https://maps.google.com/?q=Do+Lipan+477/20+Praha+10",
+  phone: settings.phone,
+  phoneHref: `tel:${digits(settings.phone)}`,
+  email: settings.email,
+  emailHref: `mailto:${settings.email}`,
+  address: settings.address,
+  addressShort: settings.addressShort,
+  mapHref: `https://maps.google.com/?q=${encodeURIComponent(settings.addressShort).replace(/%20/g, "+")}`,
 };
 
 export type NavLink = { href: string; label: string };

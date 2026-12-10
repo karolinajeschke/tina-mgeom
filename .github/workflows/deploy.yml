@@ -23,6 +23,17 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # Builds the TinaCMS admin into public/admin once the repo secrets exist.
+      - name: Build Tina admin
+        env:
+          NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
+          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
+        run: |
+          if [ -n "$NEXT_PUBLIC_TINA_CLIENT_ID" ] && [ -n "$TINA_TOKEN" ]; then
+            npx tinacms build
+          else
+            echo "Tina secrets not set - skipping admin build"
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
