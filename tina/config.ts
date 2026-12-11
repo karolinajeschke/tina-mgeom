@@ -1,4 +1,5 @@
 import { defineConfig } from "tinacms";
+import { removeTinaBranding } from "./admin-branding";
 
 // Content the client can edit at /admin: content/homepage.json, content/site/settings.json and
 // content/projects/<slug>.json. The client edits fields but cannot create or delete documents
@@ -16,6 +17,11 @@ export default defineConfig({
   // TinaCloud credentials: GitHub repo secrets NEXT_PUBLIC_TINA_CLIENT_ID and TINA_TOKEN (read-only).
   clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID || "",
   token: process.env.TINA_TOKEN || "",
+
+  cmsCallback: (cms) => {
+    removeTinaBranding();
+    return cms;
+  },
 
   build: {
     outputFolder: "admin",
