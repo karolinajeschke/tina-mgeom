@@ -6,9 +6,14 @@
     "secondaryButton": "Naše služby"
   },
   "about": {
-    "title": "20 let zkušeností z oboru, s každodenní prací v terénu",
+    "title": "30 let zkušeností z oboru, s každodenní prací v terénu",
     "bio": "Jsem specialista v oboru geodézie s více než 20 lety odborné praxe. Svou práci stavím na profesionalitě, preciznosti a vysoké kvalitě poskytovaných služeb. Nabízím spolehlivá a přesná měření a komplexní řešení v souladu s platnou legislativou i specifickými požadavky klienta.",
-    "chips": ["Geodet", "20+ let praxe", "Osobní přístup", "Komplexní služby"],
+    "chips": [
+      "Geodet",
+      "20+ let praxe",
+      "Osobní přístup",
+      "Komplexní služby"
+    ],
     "name": "Miroslav Marinčič",
     "role": "jednatel společnosti MGeom s.r.o.",
     "image": "/images/miroslav.jpg",
@@ -17,40 +22,40 @@
   "servicesTitle": "Nabídka služeb",
   "services": [
     {
-      "image": "/images/geometrak.jpg",
-      "icon": "map",
       "title": "Digitální technická mapa kraje (DTM)",
-      "text": "Zpracování geodetické aktualizační dokumentace (GAD), aktualizace základní prostorové situace (ZPS) pro kolaudaci."
+      "text": "Zpracování geodetické aktualizační dokumentace (GAD), aktualizace základní prostorové situace (ZPS) pro kolaudaci.",
+      "image": "/images/geometrak.jpg",
+      "icon": "map"
     },
     {
-      "image": "/images/zceleni.jpg",
-      "icon": "document",
       "title": "Geometrický plán",
-      "text": "Vyhotovení plánu pro rozdělení a změnu hranic pozemků, vyznačení a změnu obvodu budovy, vymezení věcného břemene."
+      "text": "Vyhotovení plánu pro rozdělení a změnu hranic pozemků, vyznačení a změnu obvodu budovy, vymezení věcného břemene.",
+      "image": "/images/zceleni.jpg",
+      "icon": "document"
     },
     {
-      "image": "/images/interier.jpg",
-      "icon": "target",
       "title": "Geodetické zaměření pro projekční práce",
-      "text": "Pasport staveb, polohopis a výškopis pozemku pro projektování nové nemovitosti a tras inženýrských sítí."
+      "text": "Pasport staveb, polohopis a výškopis pozemku pro projektování nové nemovitosti a tras inženýrských sítí.",
+      "image": "/images/interier.jpg",
+      "icon": "target"
     },
     {
-      "image": "/images/inzen.jpg",
-      "icon": "network",
       "title": "Geodetické zaměření tras inženýrských sítí",
-      "text": "Geodetické zaměření tras inženýrských sítí."
+      "text": "Geodetické zaměření tras inženýrských sítí.",
+      "image": "/images/inzen.jpg",
+      "icon": "network"
     },
     {
-      "image": "/images/vytycen.jpg",
-      "icon": "pin",
       "title": "Vytyčení",
-      "text": "Vytyčení hranic pozemků dle aktuální katastrální mapy, vytyčení RD a jiných staveb, trasy inženýrských sítí."
+      "text": "Vytyčení hranic pozemků dle aktuální katastrální mapy, vytyčení RD a jiných staveb, trasy inženýrských sítí.",
+      "image": "/images/vytycen.jpg",
+      "icon": "pin"
     },
     {
-      "image": "/images/projekcni.jpg",
-      "icon": "checklist",
       "title": "Inženýring",
-      "text": "Vyřešení nesouladu s katastrem nemovitostí, vyřízení dělení a scelení pozemků, vyplnění potřebných formulářů pro zápis do katastru nemovitostí, vypracování DIO, vyřízení výkopových prací záborů se silničním správním úřadem a dotčenými orgány."
+      "text": "Vyřešení nesouladu s katastrem nemovitostí, vyřízení dělení a scelení pozemků, vyplnění potřebných formulářů pro zápis do katastru nemovitostí, vypracování DIO, vyřízení výkopových prací záborů se silničním správním úřadem a dotčenými orgány.",
+      "image": "/images/projekcni.jpg",
+      "icon": "checklist"
     }
   ],
   "contactTitle": "Ozvěte se nám"
