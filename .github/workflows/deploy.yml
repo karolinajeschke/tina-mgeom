@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy to Wedos (www.mgeom.cz)
 on:
   push:
     branches: [main]
@@ -6,12 +6,11 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# One deploy at a time; a running upload is never cancelled halfway.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: wedos
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -35,15 +34,42 @@ jobs:
             echo "Tina secrets not set - building the site without /admin"
             npm run build:site
           fi
-      - uses: actions/upload-pages-artifact@v3
+      # include-hidden-files keeps .htaccess.
+      - uses: actions/upload-artifact@v4
         with:
+          name: site
           path: out
+          include-hidden-files: true
+
+  # www.mgeom.cz on Wedos webhosting, uploaded over FTPS into www/.
+  # Needs repo secrets WEDOS_FTP_SERVER, WEDOS_FTP_USERNAME, WEDOS_FTP_PASSWORD; skipped until they exist.
+  # Only changed files are uploaded. Files the deploy did not upload itself (Wedos' domains/ and
+  # subdom/, the old static site) are never deleted.
   deploy:
     needs: build
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: production
+      url: https://www.mgeom.cz/
+    env:
+      FTP_SERVER: ${{ secrets.WEDOS_FTP_SERVER }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Check FTP secrets
+        if: env.FTP_SERVER == ''
+        run: echo "::notice::Wedos FTP secrets not set - skipping the deploy"
+      - if: env.FTP_SERVER != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+      - if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.WEDOS_FTP_SERVER }}
+          username: ${{ secrets.WEDOS_FTP_USERNAME }}
+          password: ${{ secrets.WEDOS_FTP_PASSWORD }}
+          protocol: ${{ vars.WEDOS_FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./out/
+          server-dir: ${{ vars.WEDOS_FTP_DIR || 'www/' }}
+          exclude: |
+            **/.DS_Store

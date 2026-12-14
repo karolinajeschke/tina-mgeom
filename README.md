@@ -11,7 +11,14 @@ npm run build:site # site only, no Tina Cloud needed
 ```
 
 Node 22 or 24 (`.nvmrc`; the Tina CLI does not support newer). Every push to `main` builds `out/`
-and deploys it to GitHub Pages (`.github/workflows/deploy.yml`). Project pages keep their old URLs
+and uploads it over FTPS to the Wedos webhosting of https://www.mgeom.cz/ (`.github/workflows/deploy.yml`).
+That needs the repo secrets `WEDOS_FTP_SERVER`, `WEDOS_FTP_USERNAME` and `WEDOS_FTP_PASSWORD`; without
+them the deploy step is skipped. Optional repo variables: `WEDOS_FTP_PROTOCOL` (`ftp` if FTPS fails)
+and `WEDOS_FTP_DIR` (default `www/`). Only files the deploy uploaded itself are ever deleted on the
+server, so Wedos' `domains/` and `subdom/` folders stay.
+
+`public/.htaccess` replaces the one on Wedos: Wedos' default rules (subdomains, aliases) unchanged,
+plus serving `/subpages/gdpr` from `gdpr.html` and the 404 page. Project pages keep their old URLs
 (`/subpages/<slug>.html`).
 
 The client edits content at `/admin` (TinaCMS + Tina Cloud). Each save is a commit to GitHub, which

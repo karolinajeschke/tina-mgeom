@@ -1,10 +1,11 @@
 {
   "name": "tina-mgeom",
   "private": true,
-    "scripts": {
+  "scripts": {
     "dev": "tinacms dev -c \"next dev\"",
     "build": "tinacms build && next build",
-    "start": "tinacms build && next start"
+    "start": "npx serve out",
+    "build:site": "next build"
   },
   "dependencies": {
     "next": "^16.5.1",
