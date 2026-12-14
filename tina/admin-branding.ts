@@ -21,7 +21,7 @@ ${LLAMA}, ${MENU_LOGO} {
 
 // Original English text → what the client sees instead.
 const dashboardTexts: Record<string, string> = {
-  "Welcome to Tina!": "Vítejte ve velínu webu MGeom! 📐",
+  "Welcome to Tina!": "Vítejte ve velínu webu MGeom!",
   "This is your dashboard for editing or creating content. Select a collection on the left to begin.":
     "Tady se web měří, vytyčuje a ladí s přesností na milimetr. Vlevo v menu (☰) si vyberte, co chcete upravit. " +
     "A nebojte, tady nic nespadne. Na rozdíl od špatně zaměřené zdi.",
