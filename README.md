@@ -18,7 +18,7 @@ and `WEDOS_FTP_DIR` (default `www/`). Only files the deploy uploaded itself are 
 server, so Wedos' `domains/` and `subdom/` folders stay.
 
 `public/.htaccess` replaces the one on Wedos: Wedos' default rules (subdomains, aliases) unchanged,
-plus serving `/subpages/gdpr` from `gdpr.html` and the 404 page. Project pages keep their old URLs
+plus a 301 from http:// and `mgeom.cz` to `https://www.mgeom.cz` (the Tina login needs one host), serving `/subpages/gdpr` from `gdpr.html` and the 404 page. Project pages keep their old URLs
 (`/subpages/<slug>.html`).
 
 The client edits content at `/admin` (TinaCMS + Tina Cloud). Each save is a commit to GitHub, which
